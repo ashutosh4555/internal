@@ -1,0 +1,20 @@
+# Secrets — never commit real keys. Keys are entered in the app's Settings.
+.env
+.env.*
+!.env.example
+
+# Dependencies and tooling output
+node_modules/
+coverage/
+test-results/
+.cache/
+
+# Planning archive (kept locally, superseded by openspec/changes/bol-khata-mvp)
+openspec/changes/*.7z
+
+# Editor / OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

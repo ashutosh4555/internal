@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bol Khata: pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Noto Sans", "Noto Sans Devanagari", sans-serif; color: #171a33; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section { width: 1280px; height: 720px; padding: 52px 64px 44px; position: relative; overflow: hidden; page-break-after: always; background: #fbfbff; }
+  section::after { content: attr(data-n); position: absolute; right: 28px; bottom: 18px; font-size: 14px; color: #7a80a8; }
+  .kicker { font-size: 15px; text-transform: uppercase; color: #4a3fc4; font-weight: 700; }
+  h1 { font-size: 78px; line-height: 1.05; }
+  h2 { font-size: 36px; line-height: 1.2; margin: 6px 0 22px; }
+  h3 { font-size: 20px; margin-bottom: 8px; color: #2c2494; }
+  p, li, td, th { font-size: 18px; line-height: 1.5; }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  .cols { display: grid; gap: 22px; }
+  .two { grid-template-columns: 1fr 1fr; }
+  .three { grid-template-columns: 1fr 1fr 1fr; }
+  .four { grid-template-columns: repeat(4, 1fr); }
+  .card { background: #fff; border: 1px solid #e2e3f3; border-radius: 14px; padding: 20px 22px; }
+  .card p, .card li { font-size: 17px; }
+  .big { font-size: 46px; font-weight: 800; color: #2c2494; line-height: 1.15; }
+  .note { font-size: 14.5px; color: #5c628c; line-height: 1.45; }
+  .compact th, .compact td { font-size: 14px; line-height: 1.34; padding: 6px 10px; }
+  .callout { background: #2c2494; color: #fff; border-radius: 14px; padding: 16px 22px; margin-top: 22px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; }
+  th, td { border: 1px solid #dfe0f1; padding: 9px 12px; text-align: left; vertical-align: top; font-size: 16px; }
+  th { background: #eeeefa; }
+  .dark { background: #141842; color: #fff; }
+  .dark .kicker { color: #ffd873; }
+  .dark a { color: #ffd873; }
+  .shots { display: flex; gap: 18px; justify-content: flex-end; }
+  .shots img { height: 470px; border-radius: 16px; border: 1px solid #d8d9ee; }
+  a { color: #2c2494; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<section class="dark" data-n="1">
+  <div class="kicker">Voice-first udhaar ledger for kirana shops</div>
+  <h1 style="margin:70px 0 6px">Bol Khata</h1>
+  <p style="font-size:40px;color:#ffd873">बोल खाता · Just say it.</p>
+  <p style="font-size:25px;max-width:900px;margin-top:34px">A shopkeeper says one sentence in Hindi, Hinglish or English. The app shows what it understood. The shopkeeper says yes, and the customer's account is updated.</p>
+  <div style="margin-top:70px">
+    <p>Live app: <a href="https://bolkhata-ten.vercel.app">https://bolkhata-ten.vercel.app</a></p>
+    <p>Code: <a href="https://github.com/ashutosh4555/BolKhata">https://github.com/ashutosh4555/BolKhata</a></p>
+    <p>Run it: docker compose up (no account, no API key)</p>
+  </div>
+</section>
+
+<section data-n="2">
+  <div class="kicker">Problem</div>
+  <h2>Shops lend every day, and the record is a paper notebook</h2>
+  <div class="cols two">
+    <div class="card"><h3>Who has the problem</h3>
+      <p>Owners of neighbourhood kirana and general stores who sell on credit (udhaar) to regular customers, often while serving several people at once, alone or with one helper.</p></div>
+    <div class="card"><h3>What goes wrong</h3>
+      <ul><li>Writing while customers wait is slow, so entries are put off and then missed.</li>
+      <li>Totals are added by hand, so balances are disputed.</li>
+      <li>Finding who owes how much means turning pages.</li>
+      <li>Asking for money back is awkward, so dues stay unpaid.</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:22px"><h3>Why typing apps are not the whole answer</h3>
+    <p>A digital form still asks the shopkeeper to find the customer, choose credit or payment, and type an amount with busy hands. Speaking is what they already do at the counter.</p></div>
+  <div class="callout"><p>Every missed entry is money the shop has lent and may never ask for.</p></div>
+</section>
+
+<section data-n="3">
+  <div class="kicker">Solution</div>
+  <h2>Speak, check, save</h2>
+  <div class="cols" style="grid-template-columns:560px 1fr">
+    <div>
+      <ol>
+        <li><b>Speak.</b> Hold the mic: "Ramesh ko do kilo chini aur tel, 500 rupaye udhaar."</li>
+        <li><b>Understand.</b> The app picks out customer, amount, items and direction (credit or payment).</li>
+        <li><b>Check.</b> It shows the words it heard and the entry. For a payment it also shows the balance before and after.</li>
+        <li><b>Save.</b> Say "haan" or tap Yes. The new balance is shown, and read aloud if the device has a suitable voice.</li>
+      </ol>
+      <div class="card" style="margin-top:14px"><h3>Also by voice</h3>
+        <ul><li>"Ramesh ka kitna baaki": one customer's balance</li>
+        <li>"Ramesh ko reminder bhej do": reminder ready for WhatsApp or Telegram</li>
+        <li>"Kul kitna baaki hai": shop dues and report</li></ul></div>
+      <p class="note" style="margin-top:12px">The shopkeeper presses Send. The app never sends a message by itself.</p>
+    </div>
+    <div class="shots"><img src="../BolKhata/screenshots/home.png" alt="Home screen"><img src="../BolKhata/screenshots/confirm.png" alt="Check before saving"></div>
+  </div>
+</section>
+
+<section data-n="4">
+  <div class="kicker">Product today</div>
+  <h2>A working prototype built so that mistakes are caught before they reach the ledger</h2>
+  <div class="cols two">
+    <div class="card"><h3>Safety rules</h3>
+      <ul><li>Manual mode is the default: nothing is saved without a Yes.</li>
+      <li>Direction is never guessed. "Ramesh 500 diye" makes the app ask.</li>
+      <li>Two customers with the same name: it asks which one.</li>
+      <li>New customer, or payment larger than the amount owed: it asks first.</li>
+      <li>"Do not write it", conditions and questions save nothing.</li>
+      <li>One-tap undo of the latest entry.</li></ul></div>
+    <div class="card"><h3>What works now</h3>
+      <ul><li>Hindi, Hinglish and English speech, including "dedh sau", "dhai sau" and self-corrections ("180 nahi 280").</li>
+      <li>Hindi screen with English under each line, or plain English.</li>
+      <li>Customer history, search, reports, dues list, backup export and import.</li>
+      <li>Installable web app. Typing and saved data work without internet.</li>
+      <li>No account, no server of ours, no build step. Runs with docker compose up.</li>
+      <li>83 automated unit tests pass (30 November 2026).</li></ul></div>
+  </div>
+  <div class="callout"><p>Two readers: built-in rules (always on, no key) and an optional AI model. If they disagree on amount or direction, the app asks the shopkeeper.</p></div>
+</section>
+
+<section data-n="5">
+  <div class="kicker">Who it is for</div>
+  <h2>First user: a busy Hindi or Hinglish speaking shopkeeper with an Android phone</h2>
+  <div class="cols three">
+    <div class="card"><h3>Primary</h3><p>Owner-run kirana and general stores with regular credit customers. They want an entry done in seconds and want to trust the balance.</p></div>
+    <div class="card"><h3>Next</h3><p>Dairy and milk vendors, vegetable sellers, hardware shops, tailors, tea stalls: any small business that keeps a running account per customer.</p></div>
+    <div class="card"><h3>Also benefits</h3><p>Customers get a clear statement or reminder on WhatsApp or Telegram, which reduces arguments about what is owed.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px"><h3>What they need, and how Bol Khata answers</h3>
+    <table><tr><th>Need</th><th>Answer</th></tr>
+    <tr><td>Hands busy, queue waiting</td><td>One spoken sentence</td></tr>
+    <tr><td>Fear of wrong entries</td><td>Shows what it heard; saves after approval</td></tr>
+    <tr><td>Low patience for sign-up</td><td>Open the link and start; no account or key</td></tr>
+    <tr><td>Privacy of customer debts</td><td>Ledger stored only on the shop's device</td></tr></table></div>
+</section>
+
+<section data-n="6">
+  <div class="kicker">How many users there could be</div>
+  <h2>About 13 million kirana stores, mostly not yet digitised</h2>
+  <div class="cols four">
+    <div class="card"><div class="big">13 M</div><p>kirana stores in India [1]</p></div>
+    <div class="card"><div class="big">1.4 M</div><p>of them digitised, so about 11.6 million are not [1]</p></div>
+    <div class="card"><div class="big">~91%</div><p>of grocery market held by kirana-led mass grocery, 2025 [2]</p></div>
+    <div class="card"><div class="big">8 M+</div><p>merchants reported by Khatabook in 2020: shopkeepers do adopt digital ledgers [3]</p></div>
+  </div>
+  <div class="card" style="margin-top:22px"><h3>Our estimate of the reachable market</h3>
+    <table><tr><th>Layer</th><th>Shops</th><th>How we got it</th></tr>
+    <tr><td>All kirana stores</td><td>about 13 million</td><td>Published figure [1]</td></tr>
+    <tr><td>Hindi-first starting market</td><td>about 5.7 million</td><td>Assumption: shops follow the 43.6% share of people reporting Hindi as mother tongue, Census 2011 [4]</td></tr>
+    <tr><td>First-year goal</td><td>1,000 weekly active shops</td><td>Our target, under 0.02% of the Hindi-first estimate</td></tr></table></div>
+  <p class="note" style="margin-top:16px">These are planning estimates. Not every shop gives credit or owns a suitable phone; our pilot will measure both. Other credit-keeping small businesses are not counted.</p>
+</section>
+
+<section data-n="7">
+  <div class="kicker">What it depends on</div>
+  <h2>The core works without any paid service; cloud AI is optional</h2>
+  <table class="compact">
+    <tr><th style="width:250px">Dependency</th><th style="width:250px">Used for</th><th>Cost</th><th>Risk</th></tr>
+    <tr><td><b>Browser speech recognition</b> (Chrome, Edge; default)</td><td>Voice to text</td><td>Free, no key</td><td>Needs internet; audio may go to the browser's server service [5]; no guarantee of availability; weak or missing in some browsers</td></tr>
+    <tr><td><b>Device speech voices</b></td><td>Reading replies aloud</td><td>Free</td><td>Silent if no Hindi or English voice is installed; text stays on screen</td></tr>
+    <tr><td><b>Groq</b> whisper-large-v3 (own key)</td><td>Optional voice to text</td><td>About $0.111 per audio hour [6]; limit of 20 requests a minute seen on our key</td><td>Rate limits. In our test, Hindi sometimes came back translated to English; fix planned</td></tr>
+    <tr><td><b>Google Gemini</b> 3.5 Flash-Lite (own key)</td><td>Optional voice to text and understanding</td><td>Free tier; paid $0.30 input and $2.50 output per million tokens [7]</td><td>Free-tier content is used to improve Google products [7]; limits and prices can change</td></tr>
+    <tr><td><b>OpenAI</b> gpt-4o-mini-transcribe and gpt-4o-mini (own key)</td><td>Optional voice to text and understanding</td><td>Transcribe: $1.25 input and $5 output per million tokens [8]</td><td>Paid; the transcription model is marked deprecated [8] and must be replaced</td></tr>
+    <tr><td><b>Groq</b> gpt-oss-120b (own key)</td><td>Optional understanding of freer sentences</td><td>Billed by Groq</td><td>Model can be withdrawn or repriced</td></tr>
+    <tr><td><b>WhatsApp and Telegram links</b></td><td>Sharing reminders and reports</td><td>Free links</td><td>Link format or policy can change; Copy message still works</td></tr>
+    <tr><td><b>Vercel</b>, nginx, Docker</td><td>Hosting and running</td><td>Static files only</td><td>Any static host can replace Vercel</td></tr>
+  </table>
+  <p class="note" style="margin-top:12px">No runtime code libraries and no database server. The ledger uses the browser's own storage (IndexedDB).</p>
+</section>
+
+<section data-n="8">
+  <div class="kicker">If services get costly or stop</div>
+  <h2>Each layer has a fallback, ending in one that needs nothing</h2>
+  <div class="cols two">
+    <div class="card"><h3>What happens when something fails</h3>
+      <table><tr><th>Failure</th><th>Fallback</th></tr>
+      <tr><td>AI model busy or over limit</td><td>Another saved AI key is tried, then built-in rules</td></tr>
+      <tr><td>Cloud speech engine fails</td><td>Error shown; switch to browser voice or type</td></tr>
+      <tr><td>No key set</td><td>Browser voice and built-in rules</td></tr>
+      <tr><td>No internet or no voice</td><td>Type the same sentence; ledger works on the device</td></tr>
+      <tr><td>Model retired</td><td>Model name can be changed in Settings; adapters are separate files</td></tr></table></div>
+    <div class="card"><h3>Cost for one shop using its own key</h3>
+      <p>Assumption: 50 spoken entries a day, 1,500 a month.</p>
+      <ul><li><b>Default setup:</b> ₹0 and $0 in service fees.</li>
+      <li><b>Groq speech:</b> billed at a 10-second minimum [6], about 4.2 audio hours, or about <b>$0.46 a month</b>.</li>
+      <li><b>Gemini speech:</b> assuming about 500 input and 30 output tokens per entry, about <b>$0.34 a month</b> on the paid tier [7].</li>
+      <li>If a price doubles, it is still under $1 a month for either, and the free default remains.</li></ul>
+      <p class="note">Speech only; the optional AI understanding adds its own charge. Estimates from list prices, not from a bill.</p></div>
+  </div>
+  <div class="callout"><p>Longer term: test an on-device Hindi speech model, so that voice does not depend on any outside company.</p></div>
+</section>
+
+<section data-n="9">
+  <div class="kicker">Launch plan</div>
+  <h2>Prove it in a few real shops before spreading it</h2>
+  <table>
+    <tr><th style="width:190px">Stage</th><th>How we reach users</th><th style="width:430px">We move on when (targets)</th></tr>
+    <tr><td><b>1. Fix and field test</b><br>Weeks 1 to 4</td><td>Visit 5 shops we can reach in person. Set up on their phones, watch them use it at busy hours, record what fails. Fix the Groq language issue and replace the deprecated model.</td><td>9 of 10 spoken entries understood on the first try; no wrong entry saved in Manual mode</td></tr>
+    <tr><td><b>2. One-town pilot</b><br>Months 2 and 3</td><td>25 shops in one market, signed up face to face in 10 minutes with a printed Hindi card and a 1-minute video. Weekly visit or WhatsApp group for problems.</td><td>15 of 25 shops still adding entries daily after 4 weeks</td></tr>
+    <tr><td><b>3. Local spread</b><br>Months 4 to 6</td><td>Partner with FMCG distributor sales staff and local traders' associations who already visit shops weekly. Shopkeeper referrals. Short Hindi demo videos.</td><td>500 shops active weekly; know which channel brings shops that stay</td></tr>
+    <tr><td><b>4. Grow</b><br>Months 7 to 12</td><td>Repeat in neighbouring Hindi-speaking towns. Add languages where distributors ask for them.</td><td>1,000 weekly active shops</td></tr>
+  </table>
+  <div class="callout"><p>Honest starting point: we have not yet tested with shopkeepers. Stage 1 exists to check our assumptions about speed, noise, accents and trust.</p></div>
+</section>
+
+<section data-n="10">
+  <div class="kicker">Growth and business model</div>
+  <h2>Free to start; charge later only for what shops ask to keep safe</h2>
+  <div class="cols three">
+    <div class="card"><h3>Built-in word of mouth</h3><p>Reminders and reports are signed "Bol Khata" in Hindi, so customers, many of whom know other shopkeepers, see the name. The shopkeeper chooses to send each one.</p></div>
+    <div class="card"><h3>Reason to stay</h3><p>Daily totals, dues lists and customer history grow more useful with every entry. Export keeps the data in the shopkeeper's hands.</p></div>
+    <div class="card"><h3>Revenue to test</h3><p>Ledger stays free. Possible paid plan, for example ₹99 a month: encrypted backup, use on two phones, and voice without managing an API key. Price and demand are unproven.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px"><h3>Product roadmap</h3>
+    <table><tr><th>Next</th><th>Later</th></tr>
+    <tr><td>Edit customer name and note; sample data; safe use in two tabs; clearer privacy warning for cloud engines</td><td>Optional sync and backup; more Indian languages; on-device speech</td></tr></table></div>
+  <p class="note" style="margin-top:16px">What we will measure: entries per shop per day, share understood first time, corrections per 100 entries, shops active after 4 weeks, dues collected after reminders.</p>
+</section>
+
+<section data-n="11">
+  <div class="kicker">Limits and sources</div>
+  <h2>Prototype limits, stated plainly</h2>
+  <p>Data lives on one device with no sync. Browser voice needs a network and its accuracy varies. Only the latest entry can be undone. Not yet tried in real shops.</p>
+  <h3 style="margin-top:22px">Sources (looked up 30 November 2026)</h3>
+  <ol style="font-size:14px">
+    <li class="note">AICPDF figures reported by Storyboard18, cited at <a href="https://commmerce.com/state-of-indian-multi-store-retail/">commmerce.com/state-of-indian-multi-store-retail</a></li>
+    <li class="note">Redseer, January 2026: <a href="https://redseer.com/reports/why-indias-mass-grocery-still-leans-on-kirana-stores/">redseer.com/reports/why-indias-mass-grocery-still-leans-on-kirana-stores</a></li>
+    <li class="note">TechCrunch, 19 May 2020: <a href="https://techcrunch.com/2020/05/19/indias-khatabook-raises-60-million-to-help-merchants-digitize-bookkeeping-and-accept-payments-online/">Khatabook raises $60 million</a></li>
+    <li class="note">Census of India 2011, Hindi as mother tongue 43.63%, as tabulated at <a href="https://en.wikipedia.org/wiki/List_of_languages_by_number_of_native_speakers_in_India">en.wikipedia.org</a></li>
+    <li class="note">MDN, Using the Web Speech API: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API">developer.mozilla.org</a></li>
+    <li class="note">Third-party price listing for Groq Whisper: <a href="https://costperoutput.com/groq-whisper-pricing">costperoutput.com/groq-whisper-pricing</a></li>
+    <li class="note">Google Gemini API pricing: <a href="https://ai.google.dev/gemini-api/docs/pricing">ai.google.dev/gemini-api/docs/pricing</a></li>
+    <li class="note">OpenAI model page: <a href="https://developers.openai.com/api/docs/models/gpt-4o-mini-transcribe">developers.openai.com/api/docs/models/gpt-4o-mini-transcribe</a></li>
+  </ol>
+  <div class="callout"><p>Bol Khata · बोल खाता · <a style="color:#ffd873" href="https://bolkhata-ten.vercel.app">bolkhata-ten.vercel.app</a> · Just say it.</p></div>
+</section>
+</body>
+</html>

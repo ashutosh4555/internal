@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bol Khata — design choices</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e9ee; color: #17181c; font: 15px/1.45 system-ui, "Noto Sans Devanagari", sans-serif; padding: 24px; }
+  h1 { font-size: 26px; } h2 { font-size: 19px; margin: 34px 0 4px; }
+  .lead { max-width: 760px; margin-top: 6px; color: #4a4d57; }
+  .names, .row { display: grid; grid-template-columns: repeat(3, 316px); gap: 28px; justify-content: center; }
+  .names { position: sticky; top: 0; z-index: 9; background: #e9e9eef2; padding: 12px 0; margin-top: 18px; }
+  .name b { display: block; font-size: 17px; } .name span { font-size: 13px; color: #555a66; }
+  .row { margin-top: 12px; }
+
+  /* ---- three themes ---- */
+  .a { --bg:#fbf5e9; --card:#fffdf7; --ink:#2b1d14; --soft:#8a7563; --line:#ecdcc3; --head:#8e1b1b; --headink:#fff6e8; --main:#e8860c; --mainink:#fff; --red:#b3261e; --redbg:#fbe7e0; --green:#1d7a43; --greenbg:#e2f2e4; --r:14px; }
+  .b { --bg:#f4f6fb; --card:#ffffff; --ink:#141a2b; --soft:#6b7488; --line:#e6e9f2; --head:#f4f6fb; --headink:#141a2b; --main:#3b4de0; --mainink:#fff; --red:#d33f49; --redbg:#fdecee; --green:#138a5e; --greenbg:#e4f6ee; --r:20px; }
+  .c { --bg:#0e1311; --card:#1a2320; --ink:#f1f7f3; --soft:#93a69c; --line:#293632; --head:#0e1311; --headink:#f1f7f3; --main:#2fe08a; --mainink:#04230f; --red:#ff8f85; --redbg:#3a1d1b; --green:#6ff0ac; --greenbg:#123524; --r:24px; }
+
+  .phone { width: 316px; height: 640px; border: 8px solid #1c1d22; border-radius: 40px; overflow: hidden; background: var(--bg); color: var(--ink); position: relative; display: flex; flex-direction: column; box-shadow: 0 14px 34px #0003; }
+  .scr { flex: 1; overflow: hidden; padding: 0 14px; display: flex; flex-direction: column; gap: 10px; }
+  .head { background: var(--head); color: var(--headink); padding: 14px 16px; margin: 0 -14px; display: flex; justify-content: space-between; align-items: center; }
+  .a .head { border-radius: 0 0 22px 22px; }
+  .brand { font-weight: 800; font-size: 19px; }
+  .ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--headink) 12%, transparent); font-size: 17px; }
+  .label { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); font-weight: 700; }
+  .big { font-size: 38px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .stat { border-radius: var(--r); padding: 9px 12px; } .stat b { display: block; font-size: 19px; }
+  .stat.r { background: var(--redbg); color: var(--red); } .stat.g { background: var(--greenbg); color: var(--green); }
+  .cust { display: flex; align-items: center; gap: 11px; }
+  .av { width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--main) 18%, var(--card)); display: grid; place-items: center; font-weight: 800; font-size: 17px; flex: none; }
+  .cust .who { flex: 1; min-width: 0; } .who b { display: block; font-size: 16px; } .who span { font-size: 12px; color: var(--soft); }
+  .amt { text-align: right; font-weight: 800; font-size: 17px; } .amt span { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; }
+  .red { color: var(--red); } .green { color: var(--green); }
+  .a .paper { padding: 2px 14px; } .a .paper .cust { padding: 10px 0; border-bottom: 1px dashed var(--line); } .a .paper .cust:last-child { border: 0; }
+
+  /* voice docks */
+  .dock { display: flex; align-items: center; justify-content: space-between; padding: 8px 26px 14px; }
+  .mic { border-radius: 50%; background: var(--main); color: var(--mainink); display: grid; place-items: center; font-size: 30px; width: 76px; height: 76px; box-shadow: 0 0 0 9px color-mix(in srgb, var(--main) 18%, transparent); }
+  .side { width: 46px; height: 46px; border-radius: 50%; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; font-size: 19px; }
+  .hint { text-align: center; font-size: 12px; color: var(--soft); }
+  .nav { display: grid; grid-template-columns: 1fr 1fr 96px 1fr 1fr; align-items: center; background: var(--card); border-top: 1px solid var(--line); padding: 8px 6px 12px; text-align: center; font-size: 11px; color: var(--soft); }
+  .nav i { display: block; font-style: normal; font-size: 19px; } .nav .on { color: var(--main); font-weight: 800; }
+  .b .nav .mic { margin: -38px auto 0; width: 70px; height: 70px; }
+  .orbwrap { display: grid; place-items: center; gap: 12px; padding: 18px 0 6px; }
+  .c .orb { width: 138px; height: 138px; font-size: 52px; box-shadow: 0 0 0 14px #2fe08a24, 0 0 0 30px #2fe08a12; margin-bottom: 20px; }
+
+  .sheet { margin: auto -14px 0; background: var(--card); border-radius: 28px 28px 0 0; border-top: 1px solid var(--line); padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 11px; box-shadow: 0 -12px 30px #0002; }
+  .dim { opacity: .35; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .btn { border-radius: 999px; padding: 12px; text-align: center; font-weight: 800; border: 1.5px solid var(--line); }
+  .btn.main { background: var(--main); color: var(--mainink); border-color: var(--main); }
+  .choice { border-radius: var(--r); padding: 22px 8px; text-align: center; font-weight: 800; font-size: 17px; border: 2px solid currentColor; }
+  .choice i { display: block; font-style: normal; font-size: 28px; } .choice span { display: block; font-size: 11px; font-weight: 600; opacity: .85; }
+  .tick { width: 54px; height: 54px; border-radius: 50%; background: var(--greenbg); color: var(--green); display: grid; place-items: center; font-size: 28px; font-weight: 800; }
+  .pill { display: inline-block; border-radius: 999px; padding: 4px 11px; background: var(--bg); border: 1px solid var(--line); font-weight: 700; font-size: 14px; }
+  .quote { font-size: 13px; color: var(--soft); }
+
+  .set { display: flex; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); } .set:last-child { border: 0; }
+  .scr > .card { padding-top: 10px; padding-bottom: 10px; }
+  .mode + .hint { font-size: 11px; margin-top: -4px; }
+  .set i { width: 36px; height: 36px; border-radius: 11px; background: color-mix(in srgb, var(--main) 16%, var(--card)); display: grid; place-items: center; font-style: normal; font-size: 17px; }
+  .set div { flex: 1; } .set b { display: block; font-size: 15px; } .set span { font-size: 12px; color: var(--soft); } .set em { font-style: normal; color: var(--soft); font-size: 20px; }
+  .mode { display: flex; gap: 11px; } .mode.on { border: 2px solid var(--main); }
+  .radio { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--soft); flex: none; margin-top: 2px; } .on .radio { border: 6px solid var(--main); }
+  .mode b { font-size: 15px; } .mode p { font-size: 12px; color: var(--soft); }
+  .key { background: var(--bg); border: 1px dashed var(--soft); border-radius: 12px; padding: 10px 12px; font: 13px ui-monospace, monospace; display: flex; justify-content: space-between; }
+  .ok { color: var(--green); font-weight: 700; font-size: 13px; }
+
+  .desk { width: 1004px; margin: 14px auto 0; height: 520px; border: 8px solid #1c1d22; border-radius: 18px; background: var(--bg); color: var(--ink); overflow: hidden; }
+  .desk .head { margin: 0; padding: 14px 24px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 20px 24px; }
+  .col { display: flex; flex-direction: column; gap: 12px; }
+</style>
+</head>
+<body>
+<h1>Bol Khata — three design choices</h1>
+<p class="lead">Mockups only; the app is unchanged. Each column is one direction. Names and amounts are made up. Compare row by row, then pick A, B or C (or mix parts).</p>
+<div class="names">
+  <div class="name"><b>A · Bahi Khata</b><span>Warm, like the red shop ledger. Familiar, friendly.</span></div>
+  <div class="name"><b>B · Saaf</b><span>Clean payments-app look. Bottom menu, today's totals.</span></div>
+  <div class="name"><b>C · Bol Pehle</b><span>Voice first, dark, very large. The mic is the screen.</span></div>
+</div>
+<div id="rows"></div>
+<h2>Laptop screen (shown in style B; works for all three)</h2>
+<p class="lead">Your screenshots show one narrow column and a very wide button. On a wide screen: voice and result on the left, customers on the right.</p>
+<div class="desk b" id="desk"></div>
+
+<script>
+const people = [["म","महेश","आज · चीनी, तेल","₹1,000","lena hai","red"],["सु","सुरेश","कल · जमा ₹50","₹155","advance","green"],["सी","सीता","2 दिन पहले","₹320","lena hai","red"],["र","रमेश","मिस्त्री · पिछले हफ़्ते","₹975","lena hai","red"]];
+const cust = (p) => `<div class="cust"><div class="av">${p[0]}</div><div class="who"><b>${p[1]}</b><span>${p[2]}</span></div><div class="amt ${p[5]}">${p[3]}<span>${p[4]}</span></div></div>`;
+const cards = (n) => people.slice(0, n).map((p) => `<div class="card">${cust(p)}</div>`).join("");
+const head = (title, right = "⚙", left = "") => `<div class="head"><div class="brand">${left}${title}</div><div class="ico">${right}</div></div>`;
+const stats = `<div class="stats"><div class="stat r">Aaj udhaar<b>₹640</b></div><div class="stat g">Aaj jama<b>₹350</b></div></div>`;
+const dock = `<div class="hint">Dabaye rakhiye aur boliye</div><div class="dock"><div class="side">⌨</div><div class="mic">🎤</div><div class="side">📊</div></div>`;
+const nav = `<div class="nav"><div class="on"><i>📒</i>Khata</div><div><i>📊</i>Aaj</div><div><div class="mic">🎤</div></div><div><i>⌨</i>Likhein</div><div><i>⚙</i>Settings</div></div>`;
+const phone = (t, body, foot = "") => `<div class="phone ${t}"><div class="scr">${body}</div>${foot}</div>`;
+
+const home = {
+  a: phone("a", `${head("बोल खाता")}<div class="card" style="text-align:center"><div class="label">Kul lena baaki</div><div class="big red">₹2,295</div></div>${stats}<div class="card paper">${people.slice(0,3).map(cust).join("")}</div>`, dock),
+  b: phone("b", `${head("Namaste 👋","🔍")}<div class="card" style="background:var(--main);color:#fff;border:0"><div class="label" style="color:#cdd3ff">Kul lena baaki</div><div class="big">₹2,295</div><div style="font-size:13px;opacity:.85">4 graahak</div></div>${stats}<div class="label">Graahak</div>${cards(3)}`, nav),
+  c: phone("c", `${head("बोल खाता")}<div style="text-align:center"><div class="label">Kul lena baaki</div><div class="big">₹2,295</div></div><div class="orbwrap"><div class="mic orb">🎤</div><b style="font-size:20px">Dabakar boliye</b><div class="hint">“महेश को पचास उधार”</div></div>${cards(2)}`, `<div class="dock"><div class="side">⌨</div><div class="hint">Saare graahak ⌃</div><div class="side">📊</div></div>`)
+};
+
+const saved = (t) => phone(t, `${head("बोल खाता")}<div class="dim">${cards(2)}</div><div class="sheet"><div style="display:flex;gap:12px;align-items:center"><div class="tick">✓</div><div><div class="label">Jama save hua</div><div class="big green">₹50</div></div></div><div style="font-size:19px;font-weight:800">सुरेश</div><div class="card" style="background:var(--bg)"><div class="label">Ab hisaab</div><b>₹155 advance</b> — aapke paas jama hai</div><div class="quote">Suna: “सुरेश का ₹50 कम करो”</div><div class="btns"><div class="btn">↶ Undo</div><div class="btn main">🔊 Suniye</div></div></div>`);
+
+const ask = (t) => phone(t, `${head("बोल खाता")}<div class="dim">${cards(2)}</div><div class="sheet"><div class="label">Bas itna bataiye</div><div><span class="pill">सुरेश ✎</span> <span class="pill">₹50 ✎</span></div><div style="font-size:21px;font-weight:800">Udhaar diya, ya paise mile?</div><div class="btns"><div class="choice red" style="background:var(--redbg)"><i>↑</i>Udhaar diya<span>baaki badhega</span></div><div class="choice green" style="background:var(--greenbg)"><i>↓</i>Paise mile<span>baaki ghatega</span></div></div><div class="hint">🎤 bolkar bhi bata sakte hain</div><div class="btn">Cancel</div></div>`);
+
+const row = (i, title, sub) => `<div class="set"><i>${i}</i><div><b>${title}</b><span>${sub}</span></div><em>›</em></div>`;
+const settings = (t) => phone(t, `${head("Settings","✕")}<div class="card">${row("🎙","Awaaz aur AI","Free mode · AI band")}${row("🌐","Bhasha","Hinglish")}${row("🔊","Bolkar jawab","Chalu · नया")}</div><div class="label">Aapka data</div><div class="card">${row("⬇","Backup banayein","Abhi tak nahi liya")}${row("⬆","Backup wapas laayein","File chuniye")}</div><div class="card">${row("🔒","Privacy","Data sirf is phone mein")}${row("ℹ","Madad","Kya boliye, examples")}</div>`);
+
+const voice = (t) => phone(t, `${head("Awaaz aur AI","✕","‹ ")}<div class="card mode"><div class="radio"></div><div><b>Free</b><p>Chrome ki awaaz. Koi key nahi. Seedhe vaakya samajhta hai.</p></div></div><div class="card mode on"><div class="radio"></div><div style="flex:1;display:flex;flex-direction:column;gap:9px"><div><b>Smart — recommended</b><p>Shor mein behtar sunta hai, kaise bhi boliye.</p></div><div class="btns"><div class="btn main">Groq</div><div class="btn">Gemini</div></div><div class="key"><span>gsk_••••••••4qF0</span><span>👁</span></div><div class="btn main">Key jaanchein</div><div class="ok">✓ Chal rahi hai — sunna aur samajhna dono chalu</div><p>Key kahan milegi? ↗</p></div></div><div class="card mode"><div class="radio"></div><div><b>Apne hisaab se</b><p>Sunne aur samajhne ki service alag chuniye.</p></div></div><div class="hint">Smart mode mein awaaz aur naam Groq ko jaate hain.</div>`);
+
+const section = (title, sub, cells) => `<h2>${title}</h2><p class="lead">${sub}</p><div class="row">${cells.join("")}</div>`;
+document.getElementById("rows").innerHTML =
+  section("1 · Home", "Total, today's figures, customers and the mic. Typing hides behind a keyboard button, which frees about a quarter of the screen.", [home.a, home.b, home.c]) +
+  section("2 · Entry saved", "A sheet slides up from the bottom: amount, name, new balance in plain words, what was heard, Undo.", ["a","b","c"].map(saved)) +
+  section("3 · The app asks", "Large choices, each with its effect. Tap ✎ to correct a name or amount.", ["a","b","c"].map(ask)) +
+  section("4 · Settings", "One short list that shows the current state. Each row opens its own page.", ["a","b","c"].map(settings)) +
+  section("5 · Settings → Voice and AI", "One choice instead of three separate sections: Free or Smart. One key turns on both listening and understanding.", ["a","b","c"].map(voice));
+
+document.getElementById("desk").innerHTML = `${head("बोल खाता")}<div class="cols"><div class="col"><div class="card" style="background:var(--main);color:#fff;border:0"><div class="label" style="color:#cdd3ff">Kul lena baaki</div><div class="big">₹2,295</div></div>${stats}<div class="card" style="display:grid;place-items:center;gap:16px;padding:30px"><div class="mic">🎤</div><b>Dabaye rakhiye aur boliye</b><div class="pill" style="width:100%;padding:11px 16px;font-weight:400;color:var(--soft)">Ya yahan likhiye…</div></div></div><div class="col"><div class="pill" style="padding:11px 16px;font-weight:400;color:var(--soft)">🔍 Naam ya pehchaan</div>${cards(4)}</div></div>`;
+</script>
+</body>
+</html>

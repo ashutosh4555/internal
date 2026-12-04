@@ -1,0 +1,22 @@
+# Only the static app goes into the image (see the COPY lines in Dockerfile).
+.git
+.github
+.gitignore
+.gitattributes
+.claude
+.agents
+.vscode
+.idea
+node_modules
+tests
+docs
+scripts
+openspec
+*.md
+*.7z
+.env
+.env.*
+package.json
+package-lock.json
+docker-compose.yml
+Dockerfile
